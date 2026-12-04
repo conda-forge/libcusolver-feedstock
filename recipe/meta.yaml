@@ -23,7 +23,7 @@ source:
   sha256: d94126dc14375b561ccd72203565aa4fe69c3c22bc76fb0bc3ab0fcd7b857aa0  # [win]
 
 build:
-  number: 0
+  number: 1
   skip: true  # [osx or ppc64le]
   script_env:
     - component_name={{ name }}
@@ -54,12 +54,12 @@ outputs:
         - cuda-version {{ cuda_version }}
         - libcublas
         - libcusparse
-        - libnvjitlink
+        - libnvjitlink =={{ cuda_version }}
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libcublas
-        - libcusparse
-        - libnvjitlink
+        - {{ pin_compatible("libcublas", max_pin="x.x") }}
+        - {{ pin_compatible("libcusparse", max_pin="x.x") }}
+        - {{ pin_compatible("libnvjitlink", max_pin="x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
@@ -170,8 +170,8 @@ outputs:
         - libcusparse-static
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libcublas-static
-        - libcusparse-static
+        - {{ pin_compatible("libcublas-static", max_pin="x.x") }}
+        - {{ pin_compatible("libcusparse-static", max_pin="x.x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
